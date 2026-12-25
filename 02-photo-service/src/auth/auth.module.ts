@@ -5,11 +5,12 @@ import { LocalStrategy } from './local.strategy.js';
 import { PassportModule } from '@nestjs/passport';
 import { JwtModule } from '@nestjs/jwt';
 import { JwtStrategy } from './jwt.strategy.js';
+import { JWT_SECRET } from './jwt.config.js';
 
 @Module({
   imports: [UsersModule, PassportModule, JwtModule.register({
-    secret: process.env.JWT_SECRET || 'secretKey',
-    signOptions: { expiresIn: '120s' }
+    secret: JWT_SECRET,
+    signOptions: { expiresIn: '1h' }
   })],
   providers: [AuthService, LocalStrategy, JwtStrategy],
   exports: [AuthService]

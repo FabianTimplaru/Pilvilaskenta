@@ -25,17 +25,18 @@ services:
       MYSQL_PASSWORD: ${DB_PASSWORD}
       MYSQL_DATABASE: ${DB_DATABASE}
 
-    networks: 
+    networks:
       - photo-service-network
 
     # to be able to connect the db outside
+    # i changed: to 3306 so that it is the same as the default mysql port
     ports:
-      - ${DB_HOST_PORT}:${DB_HOST_PORT}
+      - "${DB_HOST_PORT}:3306"
 
     volumes:
       - photo-service-data:/var/lib/mysql
 
-networks: 
+networks:
   photo-service-network:
 
 volumes:

@@ -1,4 +1,4 @@
-import { Controller, Get, Post, Request } from '@nestjs/common';
+import { Controller, Get, Post, Request, HttpCode, HttpStatus } from '@nestjs/common';
 import { AppService } from './app.service.js';
 import { AuthService } from './auth/auth.service.js';
 import { UseGuards } from '@nestjs/common';
@@ -16,11 +16,9 @@ export class AppController {
   }
 
   @Post('login')
+  @HttpCode(HttpStatus.OK)
   @UseGuards(AuthGuard('local'))
   async login(@Request() req: any) {
-    // return this.authService.login(req.user);
-    const token = await this.authService.login(req.user);
-    console.log(`access token ${token}`);
-    return token;
+    return this.authService.login(req.user);
   }
 }
