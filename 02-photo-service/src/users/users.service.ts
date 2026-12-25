@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { ConflictException, Injectable } from '@nestjs/common';
 import { CreateUserWithProfile } from './dtos/create-user-with-profile.dto.js';
 import { InjectRepository } from '@nestjs/typeorm';
 import { User } from './entities/user.entity.js';
@@ -40,5 +40,17 @@ export class UsersService {
 
     async findUserById(id: string): Promise<User | null> {
         return await this.usersRepository.findOneOrFail({ where: { id: id }, relations: { profile: true } });
+    }
+
+    //Initialize the first database user
+    async initializeAdmin(
+        createUserWithProfile: CreateUserWithProfile
+    ): Promise<User> {
+        const usersCount = await this.usersRepository.count();
+        if (usersCount > 0) {
+            throw new ConflictException('Database already contains users!');
+        }
+
+        return await this.insertUserWithProfile(createUserWithProfile);
     }
 }

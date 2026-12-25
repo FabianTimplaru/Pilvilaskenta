@@ -1,4 +1,4 @@
-import { Controller, Get, Post, UseGuards } from '@nestjs/common';
+import { Controller, Get, Post, UnauthorizedException, UseGuards, Headers } from '@nestjs/common';
 import { UsersService } from './users.service.js';
 import { User } from './entities/user.entity.js';
 import { Body } from '@nestjs/common';
@@ -21,5 +21,17 @@ export class UsersController {
     @Get()
     async getUsers(): Promise<User[]> {
         return await this.usersService.getUsers();
+    }
+
+    //Endpoint to initialize the first user in the database
+    @Post('/initialize')
+    async initializeAdmin(
+        @Body() createAdmin: CreateUserWithProfile,
+        @Headers('x-init-secret') initSecret: string
+    ): Promise<User> {
+        if (!process.env.INIT_SECRET || process.env.INIT_SECRET !== initSecret) {
+            throw new UnauthorizedException('Not authorised!');
+        }
+        return await this.usersService.initializeAdmin(createAdmin);
     }
 }

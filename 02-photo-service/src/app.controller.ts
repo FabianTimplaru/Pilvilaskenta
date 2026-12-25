@@ -17,7 +17,7 @@ export class AppController {
 
   @Post('login')
   @UseGuards(AuthGuard('local'))
-  async login(@Request() req) {
+  async login(@Request() req: any) {
     // return this.authService.login(req.user);
     const token = await this.authService.login(req.user);
     console.log(`access token ${token}`);
