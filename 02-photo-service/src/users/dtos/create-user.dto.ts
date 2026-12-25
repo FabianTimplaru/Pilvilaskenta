@@ -2,6 +2,7 @@ import { IsEmail, IsNotEmpty, IsString, MaxLength, MinLength } from 'class-valid
 
 export class CreateUserDto {
     @IsNotEmpty()
+    @IsString()
     name: string;
 
     @IsEmail()

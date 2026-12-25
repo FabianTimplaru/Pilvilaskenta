@@ -1,4 +1,4 @@
-import { Controller, Get, Post, UnauthorizedException, UseGuards, Headers } from '@nestjs/common';
+import { Controller, Get, Post, UnauthorizedException, UseGuards, Headers, Param, ParseUUIDPipe } from '@nestjs/common';
 import { UsersService } from './users.service.js';
 import { User } from './entities/user.entity.js';
 import { Body } from '@nestjs/common';
@@ -18,9 +18,16 @@ export class UsersController {
         return await this.usersService.insertUserWithProfile(createUserWithProfile);
     }
 
+    // Get all users with their profiles
     @Get()
-    async getUsers(): Promise<User[]> {
+    async getUsers(): Promise<PublicUser[]> {
         return await this.usersService.getUsers();
+    }
+
+    // Get user by ID and include profile
+    @Get(':id')
+    async getUserById(@Param('id', ParseUUIDPipe) id: string): Promise<PublicUser> {
+        return await this.usersService.getUserById(id);
     }
 
     //Endpoint to initialize the first user in the database
