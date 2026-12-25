@@ -19,7 +19,7 @@ export class AppController {
   @UseGuards(AuthGuard('local'))
   async login(@Request() req) {
     // return this.authService.login(req.user);
-    const token = this.authService.login(req.user);
+    const token = await this.authService.login(req.user);
     console.log(`access token ${token}`);
     return token;
   }

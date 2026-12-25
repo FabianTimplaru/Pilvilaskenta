@@ -1,0 +1,40 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type City {
+  id: ID!
+  name: String!
+  country_code: String!
+}
+
+type Location {
+  id: ID!
+  name: String!
+  description: String!
+  streetAddress: String
+  coords: String
+  cityId: String!
+  categoryId: String
+}
+
+type Category {
+  id: ID!
+  name: String!
+  description: String!
+}
+
+type Query {
+  getAllCities: [City!]!
+  getAllLocations: [Location!]!
+  getAllCategories: [Category!]!
+}
+
+type Mutation {
+  createCity(input: CreateCityDto!): City!
+}
+
+input CreateCityDto {
+  name: String!
+  country_code: String!
+}

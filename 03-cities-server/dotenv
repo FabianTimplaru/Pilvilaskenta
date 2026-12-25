@@ -1,0 +1,20 @@
+COMPOSE_PROJECT_NAME=03-cities-service
+
+# defs for mongo
+MONGO_ROOT_USERNAME=admin
+MONGO_ROOT_PASSWORD=Koodaus1
+
+# this is for nestjs app 
+# MONGO_URI="mongodb://admin:Koodaus1@localhost:27017/cities-app-db"
+MONGO_URI="mongodb://admin:Koodaus1@localhost:27017/cities-app-db?authSource=admin"
+MONGO_DB_NAME="cities-app-db"
+
+MONGO_PORT=27017
+MONGO_HOST_PORT=27017
+
+ME_USERNAME=admin
+ME_PASSWORD=Koodaus1
+
+ME_PORT=8081
+ME_HOST_PORT=8081
+

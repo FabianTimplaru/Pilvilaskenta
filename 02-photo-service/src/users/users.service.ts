@@ -2,8 +2,9 @@ import { Injectable } from '@nestjs/common';
 import { CreateUserWithProfile } from './dtos/create-user-with-profile.dto.js';
 import { InjectRepository } from '@nestjs/typeorm';
 import { User } from './entities/user.entity.js';
-import { Repository } from 'typeorm/browser/repository/Repository.js';
+import { Repository } from 'typeorm';
 import { ProfilesService } from '../profiles/profiles.service.js';
+import * as bcrypt from 'bcrypt';
 
 @Injectable()
 export class UsersService {
@@ -20,7 +21,8 @@ export class UsersService {
         const user = new User();
         user.name = createUserWithProfile.name;
         user.email = createUserWithProfile.email;
-        user.password = createUserWithProfile.password;
+        // user.password = createUserWithProfile.password;
+        user.password = await bcrypt.hash(createUserWithProfile.password, 10);
         user.profile = profile;
 
         console.log(`insertProfile: ${JSON.stringify(profile)}`);
@@ -34,5 +36,9 @@ export class UsersService {
 
     async findUserByUsername(username: string): Promise<User | null> {
         return await this.usersRepository.findOne({ where: { email: username } });
+    }
+
+    async findUserById(id: string): Promise<User | null> {
+        return await this.usersRepository.findOneOrFail({ where: { id: id }, relations: { profile: true } });
     }
 }
