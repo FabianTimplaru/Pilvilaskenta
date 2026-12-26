@@ -1,15 +1,29 @@
-import { Controller, Get, Post, UnauthorizedException, UseGuards, Headers, Param, ParseUUIDPipe } from '@nestjs/common';
+import {
+    Controller,
+    Get,
+    Post,
+    UnauthorizedException,
+    UseGuards,
+    Headers,
+    Param,
+    ParseUUIDPipe,
+    Patch,
+    Delete,
+    HttpCode,
+    HttpStatus
+} from '@nestjs/common';
 import { UsersService } from './users.service.js';
-import { User } from './entities/user.entity.js';
 import { Body } from '@nestjs/common';
 import { CreateUserWithProfile } from './dtos/create-user-with-profile.dto.js';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard.js';
 import type { PublicUser } from './types/public-user.type.js';
+import { UpdateUserWithProfile } from './dtos/update-user-with-profile.dto.js';
 
 @Controller('users')
 export class UsersController {
     constructor(private usersService: UsersService) { }
 
+    // Create a new user along with their profile
     @Post()
     @UseGuards(JwtAuthGuard)
     async createUser(
@@ -40,5 +54,22 @@ export class UsersController {
             throw new UnauthorizedException('Not authorised!');
         }
         return await this.usersService.initializeAdmin(createAdmin);
+    }
+
+    // Update user by ID with the provided data
+    @Patch(':id')
+    @UseGuards(JwtAuthGuard)
+    async updateUser(
+        @Param('id', ParseUUIDPipe) id: string,
+        @Body() updateUserWithProfile: UpdateUserWithProfile
+    ): Promise<PublicUser> {
+        return await this.usersService.updateUserById(id, updateUserWithProfile);
+    }
+
+    @Delete(':id')
+    @UseGuards(JwtAuthGuard)
+    @HttpCode(HttpStatus.NO_CONTENT)
+    async deleteUser(@Param('id', ParseUUIDPipe) id: string): Promise<void> {
+        return this.usersService.deleteUserById(id);
     }
 }

@@ -7,6 +7,7 @@ import { Repository, QueryFailedError } from 'typeorm';
 import * as bcrypt from 'bcrypt';
 import type { PublicUser } from './types/public-user.type.js';
 import { sanitizeUser } from './utils/sanitize-users.js';
+import { UpdateUserWithProfile } from './dtos/update-user-with-profile.dto.js';
 
 @Injectable()
 export class UsersService {
@@ -85,5 +86,68 @@ export class UsersService {
         }
 
         return await this.insertUserWithProfile(createUserWithProfile);
+    }
+
+    // Update user by ID with the provided data
+    // This method is used by the UsersController to update an existing user
+    async updateUserById(id: string, updateUserWithProfile: UpdateUserWithProfile): Promise<PublicUser> {
+        const retrievedUser = await this.findUserById(id);
+        if (!retrievedUser) {
+            throw new NotFoundException('User not found');
+        }
+
+        if (retrievedUser.email !== updateUserWithProfile.email && updateUserWithProfile.email !== undefined) {
+            const exists = await this.usersRepository.findOne({ where: { email: updateUserWithProfile.email } });
+            if (exists) {
+                throw new ConflictException('E-mail already taken!');
+            }
+            retrievedUser.email = updateUserWithProfile.email;
+        }
+
+        if (updateUserWithProfile.name !== undefined) {
+            retrievedUser.name = updateUserWithProfile.name;
+        }
+
+        if (updateUserWithProfile.password !== undefined) {
+            retrievedUser.password = await bcrypt.hash(updateUserWithProfile.password, 10);
+        }
+
+        if (updateUserWithProfile.photo !== undefined) {
+            retrievedUser.profile.photo = updateUserWithProfile.photo;
+        }
+
+        if (updateUserWithProfile.gender !== undefined) {
+            retrievedUser.profile.gender = updateUserWithProfile.gender;
+        }
+
+        try {
+            const savedUser = await this.usersRepository.save(retrievedUser);
+            return sanitizeUser(savedUser);
+        } catch (error) {
+            if (error instanceof QueryFailedError && error.driverError.code === 'ER_DUP_ENTRY') {
+                throw new ConflictException('Duplicate entry');
+            }
+            throw error;
+        }
+    }
+
+    // Delete user by ID and also delete the associated profile
+    // This method is used by the UsersController to delete an existing user
+    async deleteUserById(id: string): Promise<void> {
+        await this.usersRepository.manager.transaction(async (manager) => {
+            const retrievedUser = await manager.findOne(User, {
+                where: { id },
+                relations: { profile: true }
+            });
+
+            if (!retrievedUser) {
+                throw new NotFoundException('User with this id cannot be found!');
+            }
+
+            const retrievedProfile = retrievedUser.profile;
+
+            await manager.delete(User, retrievedUser.id);
+            await manager.delete(Profile, retrievedProfile.id);
+        });
     }
 }
