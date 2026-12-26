@@ -1,4 +1,4 @@
-import { PartialType, OmitType } from "@nestjs/mapped-types";
+import { PartialType, OmitType } from '@nestjs/swagger';
 import { CreatePhotoDto } from "./create-photo.dto.js";
 
 export class UpdatePhotoDto extends PartialType(
