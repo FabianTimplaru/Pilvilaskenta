@@ -7,8 +7,10 @@ import {
     JoinColumn,
     CreateDateColumn,
     UpdateDateColumn,
+    OneToMany
 } from 'typeorm';
 import type { Relation } from 'typeorm';
+import { Photo } from '../../photos/entities/photo.entity.js';
 
 @Entity()
 export class User {
@@ -27,7 +29,7 @@ export class User {
     @CreateDateColumn()
     createdAt: Date;
 
-    @UpdateDateColumn()
+    @UpdateDateColumn({ name: 'modifiedAt' })
     updatedAt: Date;
 
     @OneToOne(() => Profile, (profile) => profile.user, {
@@ -36,4 +38,7 @@ export class User {
     })
     @JoinColumn()
     profile: Relation<Profile>;
+
+    @OneToMany(() => Photo, (photo) => photo.user)
+    photos: Relation<Photo[]>;
 }

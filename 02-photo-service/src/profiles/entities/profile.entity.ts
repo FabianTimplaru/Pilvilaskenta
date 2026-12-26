@@ -24,7 +24,7 @@ export class Profile {
     @CreateDateColumn()
     createdAt: Date;
 
-    @UpdateDateColumn()
+    @UpdateDateColumn({ name: 'modifiedAt' })
     updatedAt: Date;
 
     @OneToOne(() => User, (user) => user.profile)
