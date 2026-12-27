@@ -77,8 +77,7 @@ User profiles are managed through the Users API.
 Relationships between photos and categories are managed through
 the Photos API.
 
-Users and categories associated with existing photos cannot be
-deleted until the relevant relationships have been removed.
+Categories can be deleted even when photos are assigned to them. Affected photos retain their remaining categories or become uncategorized.
 
 ## System initialization
 

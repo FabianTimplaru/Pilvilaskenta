@@ -58,17 +58,9 @@ export class CreatePhotoDto {
     userEmail: string;
 
     @ApiProperty({
-        type: 'array',
-        items: {
-            type: 'string',
-            minLength: 1
-        },
-        description: 'UUID identifiers of the categories associated with the photo.',
-        example: [
-            '550e8400-e29b-41d4-a716-446655440000',
-            '550e8400-e29b-41d4-a716-446655440001'
-        ],
-        uniqueItems: true
+        description: 'Names of the categories assigned to the photo',
+        example: ['Nature', 'Travel'],
+        type: [String]
     })
     @IsArray()
     @ArrayUnique()

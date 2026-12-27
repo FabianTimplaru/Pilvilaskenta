@@ -201,6 +201,9 @@ export class UsersController {
     @ApiUnauthorizedResponse({
         description: 'Missing, invalid or expired JWT access token.'
     })
+    @ApiConflictResponse({
+        description: 'User cannot be deleted because they have associated photos'
+    })
     @ApiNotFoundResponse({
         description: 'No user found with the provided ID.'
     })
