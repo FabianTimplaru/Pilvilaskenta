@@ -5,7 +5,7 @@ services:
     image: mongo
     restart: always
     ports:
-      - ${MONGO_HOST_PORT}:${MONGO_PORT}
+      - "127.0.0.1:${MONGO_HOST_PORT}:${MONGO_PORT}"
     environment:
       MONGO_INITDB_ROOT_USERNAME: ${MONGO_ROOT_USERNAME}
       MONGO_INITDB_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD}
@@ -20,10 +20,10 @@ services:
     image: mongo-express
     restart: always
     ports:
-      - ${ME_HOST_PORT}:${ME_PORT}
+      - "127.0.0.1:${ME_HOST_PORT}:${ME_PORT}"
     environment:
-      ME_CONFIG_MONGODB_URL: mongodb://${ME_USERNAME}:${ME_PASSWORD}@mongo:27017/?authSource=admin
-      ME_CONFIG_BASICAUTH_ENABLED: true
+      ME_CONFIG_MONGODB_URL: mongodb://${MONGO_ROOT_USERNAME}:${MONGO_ROOT_PASSWORD}@mongo:27017/?authSource=admin
+      ME_CONFIG_BASICAUTH_ENABLED: "true"
       ME_CONFIG_BASICAUTH_USERNAME: ${ME_USERNAME}
       ME_CONFIG_BASICAUTH_PASSWORD: ${ME_PASSWORD}
     networks:

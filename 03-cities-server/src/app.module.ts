@@ -7,8 +7,12 @@ import { CitiesModule } from './cities/cities.module.js';
 import { LocationModule } from './location/location.module.js';
 import { CategoriesModule } from './categories/categories.module.js';
 import { MongooseModule } from '@nestjs/mongoose';
+import 'dotenv/config';
 
-console.log(`Mongoose is: ${process.env.MONGO_URI}`);
+const mongoUri = process.env.MONGO_URI;
+if (!mongoUri) {
+  throw new Error('Database URL not set up!');
+}
 
 @Module({
   imports: [
@@ -19,8 +23,7 @@ console.log(`Mongoose is: ${process.env.MONGO_URI}`);
     CitiesModule,
     LocationModule,
     CategoriesModule,
-    //ToDo: refactor: remove const uri
-    MongooseModule.forRoot(process.env.MONGO_URI ?? 'mongodb://admin:Koodaus1@localhost:27017/cities-app-db?authSource=admin')
+    MongooseModule.forRoot(mongoUri)
   ],
   controllers: [AppController],
   providers: [AppService],
