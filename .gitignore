@@ -7,3 +7,5 @@ coverage/
 !.env.example
 *.log
 *.tsbuildinfo
+Kotitehtävät/
+Lesson 4/

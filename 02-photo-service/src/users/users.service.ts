@@ -137,11 +137,15 @@ export class UsersService {
         await this.usersRepository.manager.transaction(async (manager) => {
             const retrievedUser = await manager.findOne(User, {
                 where: { id },
-                relations: { profile: true }
+                relations: { profile: true, photos: true }
             });
 
             if (!retrievedUser) {
                 throw new NotFoundException('User with this id cannot be found!');
+            }
+
+            if (retrievedUser.photos.length > 0) {
+                throw new ConflictException('User has photos associated with them and cannot be deleted!');
             }
 
             const retrievedProfile = retrievedUser.profile;
