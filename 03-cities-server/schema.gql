@@ -30,12 +30,16 @@ type Query {
   getCitiesByCountry(country_code: String!): [City!]!
   getAllLocations: [Location!]!
   getAllCategories: [Category!]!
+  getCategoryById(id: ID!): Category!
 }
 
 type Mutation {
   createCity(input: CreateCityDto!): City!
   updateCity(id: ID!, input: UpdateCityDto!): City!
   deleteCity(id: ID!): Boolean!
+  createCategory(input: CreateCategoryDto!): Category!
+  updateCategory(id: ID!, input: UpdateCategoryDto!): Category!
+  deleteCategory(id: ID!): Boolean!
 }
 
 input CreateCityDto {
@@ -46,4 +50,14 @@ input CreateCityDto {
 input UpdateCityDto {
   name: String
   country_code: String
+}
+
+input CreateCategoryDto {
+  name: String!
+  description: String!
+}
+
+input UpdateCategoryDto {
+  name: String
+  description: String
 }

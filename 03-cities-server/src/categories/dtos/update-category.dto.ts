@@ -1,15 +1,8 @@
-import { Field, InputType } from "@nestjs/graphql";
-import { IsString, MaxLength, MinLength } from "class-validator";
+import { PartialType, InputType } from "@nestjs/graphql";
+import { CreateCategoryDto } from "./create-category.dto.js";
 
 @InputType()
-export class UpdateCategoryDto {
-    @Field({ nullable: true })
-    @IsString()
-    @MinLength(2)
-    name?: string;
-
-    @Field({ nullable: true })
-    @IsString()
-    @MinLength(2)
-    description?: string;
-}
+export class UpdateCategoryDto extends PartialType(
+    CreateCategoryDto,
+    { skipNullProperties: false }
+) { }

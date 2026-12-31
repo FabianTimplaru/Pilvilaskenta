@@ -71,7 +71,7 @@ export class CitiesService {
         const result = await this.cityModel.findByIdAndDelete(id).exec();
 
         if (result === null) {
-            throw new NotFoundException('City with this id not found!');
+            throw new NotFoundException('City with this id cannot found!');
         }
 
         return true;
