@@ -17,9 +17,9 @@ export class LocationModel {
     @Field({ nullable: true })
     coords?: string;
 
-    @Field()
+    @Field(() => ID)
     cityId: string;
 
-    @Field({ nullable: true })
+    @Field(() => ID, { nullable: true })
     categoryId?: string;
 }

@@ -14,8 +14,8 @@ type Location {
   description: String!
   streetAddress: String
   coords: String
-  cityId: String!
-  categoryId: String
+  cityId: ID!
+  categoryId: ID
 }
 
 type Category {
@@ -29,6 +29,8 @@ type Query {
   getCityById(id: ID!): City!
   getCitiesByCountry(country_code: String!): [City!]!
   getAllLocations: [Location!]!
+  getLocationById(id: ID!): Location!
+  getLocationsByCity(cityId: ID!): [Location!]!
   getAllCategories: [Category!]!
   getCategoryById(id: ID!): Category!
 }
@@ -37,6 +39,9 @@ type Mutation {
   createCity(input: CreateCityDto!): City!
   updateCity(id: ID!, input: UpdateCityDto!): City!
   deleteCity(id: ID!): Boolean!
+  createLocation(input: CreateLocationDto!): Location!
+  updateLocation(id: ID!, input: UpdateLocationDto!): Location!
+  deleteLocation(id: ID!): Boolean!
   createCategory(input: CreateCategoryDto!): Category!
   updateCategory(id: ID!, input: UpdateCategoryDto!): Category!
   deleteCategory(id: ID!): Boolean!
@@ -50,6 +55,24 @@ input CreateCityDto {
 input UpdateCityDto {
   name: String
   country_code: String
+}
+
+input CreateLocationDto {
+  name: String!
+  description: String!
+  streetAddress: String
+  coords: String
+  cityId: ID!
+  categoryId: ID
+}
+
+input UpdateLocationDto {
+  name: String
+  description: String
+  streetAddress: String
+  coords: String
+  cityId: ID
+  categoryId: ID
 }
 
 input CreateCategoryDto {

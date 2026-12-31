@@ -1,21 +1,22 @@
-import { Injectable, NotFoundException, BadRequestException } from '@nestjs/common';
-import { v4 as uuidv4 } from 'uuid';
+import { Injectable, NotFoundException, BadRequestException, ConflictException } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import type { Model } from 'mongoose';
 import { City, type CityDocument } from './schema/cities.schema.js';
 import { CreateCityDto } from './dtos/create-city.dto.js';
 import { validateObjectId } from '../common/utils/validate-object-id.js';
 import { UpdateCityDto } from './dtos/update-city.dto.js';
-
-export const testIdForLahti = uuidv4();
+import { Location } from '../location/schema/location.schema.js';
 
 @Injectable()
 export class CitiesService {
-    constructor(@InjectModel(City.name) private cityModel: Model<City>) { }
+    constructor(
+        @InjectModel(City.name) private cityModel: Model<City>,
+        @InjectModel(Location.name) private readonly locationModel: Model<Location>
+    ) { }
 
     // Find all cities
     async findAll(): Promise<CityDocument[]> {
-        return this.cityModel.find().exec();
+        return await this.cityModel.find().exec();
     }
 
     // Create a new city
@@ -68,10 +69,20 @@ export class CitiesService {
     async deleteById(id: string): Promise<boolean> {
         validateObjectId(id);
 
-        const result = await this.cityModel.findByIdAndDelete(id).exec();
+        const referenced = await this.locationModel
+            .exists({ cityId: id }).exec();
 
-        if (result === null) {
-            throw new NotFoundException('City with this id cannot found!');
+        if (referenced) {
+            throw new ConflictException(
+                'Cannot delete a city that has locations!'
+            );
+        }
+
+        const result = await this.cityModel
+            .findByIdAndDelete(id).exec();
+
+        if (!result) {
+            throw new NotFoundException('City not found!');
         }
 
         return true;
